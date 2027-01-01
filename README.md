@@ -1,10 +1,11 @@
  
-<div style="display: flex; justify-content: center; width: 100%;">
-  <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/846813342889bf872994c17f8bc7fd2ec7f35050/Assets/Logo.svg" width="100" alt="Logo">
-</div> 
 
-# Folio / Local Encrypted Document Vault
+<p align="center">
+  <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/846813342889bf872994c17f8bc7fd2ec7f35050/Assets/Logo.svg" width="100" alt="Logo"><br>
+  <b>Folio V1.1 </b>
+</p>
 
+# Your secure digital library for administrative documents.
 **Folio** is a privacy-first, offline-capable document vault designed to scan, import, organize, and protect personal and administrative documents directly on the user's device. No cloud servers, no external telemetry, and no third-party data storage.
 
 ---
