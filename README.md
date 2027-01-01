@@ -1,5 +1,3 @@
- 
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/846813342889bf872994c17f8bc7fd2ec7f35050/Assets/Logo.svg" width="100" alt="Logo"><br>
   <b>Folio V1.1 </b>
@@ -92,4 +90,4 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
   <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/refs/heads/main/Assets/983192444_122139158103397962_4729622965587193026_n.jpg" style="width: 100px; height: 100px; object-fit: contain;" alt="Image 3">
   <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/refs/heads/main/Assets/984200378_122139158145397962_9024568390611259699_n.jpg" style="width: 100px; height: 100px; object-fit: contain;" alt="Image 4">
 </div>
-APK Link Installer: <a href="https://github.com/whoismostafa/FolioAPP/raw/refs/heads/main/Folio%20V1.1.apk">Folio V1.1</a>
+• APK Link Installer: <a href="https://github.com/whoismostafa/FolioAPP/raw/refs/heads/main/Folio%20V1.1.apk">Folio V1.1</a>
