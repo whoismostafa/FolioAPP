@@ -77,14 +77,6 @@ Folio/
 
 ---
 
-## Author & Contact
-
-Developed by **Douina Mostafa**  
-Website: [whoismostafa.eu.org](https://www.whoismostafa.eu.org)  
-Email: [whoismostafa@gmail.com](mailto:whoismostafa@gmail.com)
-
----
-
 ## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
