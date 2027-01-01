@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b0b0b" />
+  <title>Folio — Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-stage">
+      <div class="splash-brand" id="splashBrand">
+        <div class="splash-logo" id="splashLogo">
+          <span class="app-logo-svg" style="width:52px;height:52px;" data-brand-logo></span>
+        </div>
+        <div class="splash-title" id="splashTitle">Folio</div>
+      </div>
+      <p class="splash-welcome" id="splashWelcome">Bienvenue dans Folio, votre bibliothèque sécurisée pour conserver et organiser vos documents personnels en toute confidentialité.</p>
+      <button type="button" class="splash-start-btn" id="splashStartBtn" onclick="dismissSplash()">Commencer maintenant</button>
+    </div>
+  </div>
+
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-welcome-hero">
+      <div class="auth-folder-anim" aria-hidden="true">
+        <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Back folder plate (stationary) -->
+          <path d="M6 15C6 12.7909 7.79086 11 10 11H23L27.5 16H54C56.2091 16 58 17.7909 58 20V46C58 48.2091 56.2091 50 54 50H10C7.79086 50 6 48.2091 6 46V15Z" fill="#3B4256"/>
+          <!-- Animated papers sliding into the folder -->
+          <g class="anim-paper-1">
+            <rect x="16" y="13" width="24" height="30" rx="2.5" fill="#EDEEEA" stroke="#2C2C29" stroke-width="0.6"/>
+            <line x1="20" y1="20" x2="36" y2="20" stroke="#8FA8FF" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="20" y1="25" x2="33" y2="25" stroke="#999891" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="20" y1="30" x2="35" y2="30" stroke="#999891" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g class="anim-paper-2">
+            <rect x="22" y="14" width="24" height="30" rx="2.5" fill="#FFFFFF" stroke="#2C2C29" stroke-width="0.6"/>
+            <line x1="26" y1="21" x2="42" y2="21" stroke="#7383BF" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="26" y1="26" x2="39" y2="26" stroke="#A6A6A0" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="26" y1="31" x2="41" y2="31" stroke="#A6A6A0" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g class="anim-paper-3">
+            <rect x="19" y="16" width="26" height="30" rx="2.5" fill="#F4F6FC" stroke="#7383BF" stroke-width="0.8"/>
+            <line x1="23" y1="23" x2="41" y2="23" stroke="#8FA8FF" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="23" y1="28" x2="37" y2="28" stroke="#999891" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <!-- Front folder pocket (stationary) -->
+          <path d="M5 24C5 21.7909 6.79086 20 9 20H55C57.2091 20 59 21.7909 59 24V46C59 48.2091 57.2091 50 55 50H9C6.79086 50 5 48.2091 5 46V24Z" fill="#556080"/>
+          <path d="M5 26C5 23.7909 6.79086 22 9 22H55C57.2091 22 59 23.7909 59 26V46C59 48.2091 57.2091 50 55 50H9C6.79086 50 5 48.2091 5 46V26Z" fill="#7383BF"/>
+          <rect x="24" y="34" width="16" height="2.4" rx="1.2" fill="#FFFFFF" fill-opacity="0.35"/>
+        </svg>
+      </div>
+      <h1 class="auth-title" id="authHeroTitle" style="font-family:var(--tech-font);font-size:17px;font-weight:600;letter-spacing:0.02em;line-height:1.25;">Créer un compte</h1>
+      <p class="auth-hero-sub" id="authHeroSub" style="font-size:13px;line-height:1.38;">Renseignez vos informations pour configurer votre coffre-fort local en toute sécurité.</p>
+    </div>
+
+    <div class="auth-card">
+
+      <div id="setupView" style="display:none;flex-direction:column;gap:8px;">
+        <div class="center-avatar-wrap">
+          <label class="avatar-circle-pick" id="regAvatarPreview" title="Photo de profil">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="width:40px;height:40px;vertical-align:middle;fill:currentColor;overflow:hidden;" version="1.1" viewBox="-399.36 -399.36 1822.72 1822.72" stroke="currentColor" stroke-width="69.632"><path d="M564.8384 282.0096c31.9488 0 47.9232 0 60.416 7.8848a51.9168 51.9168 0 0 1 5.2224 3.6864c11.4688 9.4208 16.4864 24.576 26.624 54.8864 1.3312 4.096 2.048 6.144 2.8672 7.8848 4.608 9.5232 13.312 15.872 23.8592 17.2032 1.9456 0.2048 4.096 0.2048 8.704 0.2048 29.696 0 47.3088 1.4336 61.44 8.6016a81.92 81.92 0 0 1 35.4304 35.1232c9.216 17.8176 9.216 41.3696 9.216 88.2688v80.6912c0 69.3248 0.1024 103.936-19.456 126.976a82.3296 82.3296 0 0 1-9.216 9.1136c-22.9376 19.5584-57.6512 19.456-126.976 19.456l-262.144-0.3072c-69.2224 0-103.8336 0-126.8736-19.6608a82.3296 82.3296 0 0 1-9.0112-9.216C225.28 690.0736 225.28 655.36 225.28 586.24v-80.4864c0-47.7184 0-71.68 9.728-89.8048a81.92 81.92 0 0 1 33.5872-33.5872c14.4384-7.68 32.6656-9.216 63.7952-9.6256 3.9936 0 5.9392 0 7.5776-0.2048a30.5152 30.5152 0 0 0 24.2688-17.6128 71.8848 71.8848 0 0 0 2.4576-6.8608c10.24-30.1056 15.36-45.1584 26.8288-54.4768a51.2 51.2 0 0 1 5.12-3.6864c12.3904-7.7824 28.4672-7.7824 60.2112-7.7824h105.984zM512 439.6032a102.4 102.4 0 1 0 0 204.8 102.4 102.4 0 0 0 0-204.8z"></path></svg>
+            <input id="regAvatarInput" type="file" accept="image/*" style="display:none;" onchange="previewAvatar(this)" />
+          </label>
+        </div>
+
+        <div class="split-groups">
+          <div class="group-wrap">
+            <div class="group-box">
+            <div class="line-field"><label>Prénom</label><input id="regFirstName" class="line-input" enterkeyhint="next" /></div>
+            <div class="line-field"><label>Nom</label><input id="regLastName" class="line-input" enterkeyhint="next" /></div>
+            </div>
+          </div>
+
+          <div class="group-wrap">
+            <div class="group-box">
+            <div class="line-field"><label>Date de naissance</label><input id="regBirthDate" type="date" class="line-input tabular" enterkeyhint="next" /></div>
+            <div class="line-field">
+              <label>Mot de passe</label>
+              <div class="pass-wrap">
+                <input id="regPassword" type="password" class="line-input" enterkeyhint="next" />
+                <button type="button" class="pass-eye-btn" aria-label="Toggle password" onclick="toggleRegPass('regPassword', this)">
+                  <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="line-field">
+              <label>Confirmer</label>
+              <div class="pass-wrap">
+                <input id="regPasswordConfirm" type="password" class="line-input" enterkeyhint="next" />
+                <button type="button" class="pass-eye-btn" aria-label="Toggle confirm password" onclick="toggleRegPass('regPasswordConfirm', this)">
+                  <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-box">
+          <div class="line-field">
+            <label>Question de sécurité</label>
+            <select id="regSecQuestion" class="line-select">
+              <option value="q1"></option>
+              <option value="q2"></option>
+              <option value="q3"></option>
+              <option value="q4"></option>
+              <option value="q5"></option>
+              <option value="q6"></option>
+            </select>
+          </div>
+          <div class="line-field">
+            <label>Réponse secrète</label>
+            <input id="regSecAnswer" class="line-input" enterkeyhint="done" />
+          </div>
+        </div>
+
+        <div class="security-notice" role="note">
+          <svg class="security-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <p id="authWelcomeText">Veuillez remplir vos informations avec le plus grand soin, en particulier la réponse à la question de sécurité : en cas de perte de votre mot de passe, ce sera le seul moyen de récupérer l’accès à votre compte.</p>
+        </div>
+
+        <button class="primary-pill-btn" id="btnCreateVault" onclick="createVaultAccount()">Créer Folio</button>
+        <div class="err-msg" id="regErr"></div>
+      </div>
+
+      <div id="lockView" style="display:none;flex-direction:column;gap:8px;">
+        <div class="line-field">
+          <label id="lblLockPass">Mot de passe</label>
+          <input id="lockPassword" type="password" class="line-input" placeholder="••••••" enterkeyhint="done" onkeydown="if(event.key==='Enter')unlockVault()" />
+        </div>
+        <button class="primary-pill-btn" id="btnUnlock" onclick="unlockVault()">Déverrouiller</button>
+        <div style="text-align:center;">
+          <button class="link-btn" id="btnForgotSec" onclick="openSecRecoveryModal()">Mot de passe oublié ?</button>
+        </div>
+        <div class="err-msg" id="lockErr"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <span class="app-logo-svg logo-xs" data-brand-logo></span>
+        <span>Folio</span>
+      </div>
+
+      <button class="nav-btn active" data-tab="vault" onclick="navigateTo('vault')">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+        <span data-i18n="navLibrary">Bibliothèque</span>
+      </button>
+
+      <button class="nav-btn" data-tab="cards" onclick="navigateTo('cards')">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        <span data-i18n="navCards">Cartes</span>
+      </button>
+
+      <button class="nav-btn" data-tab="trash" onclick="navigateTo('trash')">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        <span data-i18n="navTrash">Corbeille</span>
+        <span class="nav-count-pill tabular" id="sideTrashCount">0</span>
+      </button>
+
+      <div class="sidebar-storage" id="sidebarStorage">
+        <div class="storage-top">
+          <span class="storage-title">
+            <svg class="ico" style="width:15px;height:15px;color:var(--accent);" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+            <span data-i18n="storageUsedLbl">stockage utilisé</span>
+          </span>
+          <span class="storage-val tabular" id="sideStorageUsed">0 B</span>
+        </div>
+        <div class="storage-bar-track">
+          <div class="storage-bar-fill" id="sideStorageBar"></div>
+        </div>
+        <div class="storage-meta tabular">
+          <span id="sideStorageFree">—</span>
+          <span id="sideStorageDocs">0 fichiers</span>
+        </div>
+      </div>
+
+      <div>
+        <button class="nav-btn" onclick="lockApp()">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-i18n="lockBtn">Verrouiller</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="icon-action" id="menuToggleBtn" aria-label="Menu" onclick="toggleMenu(event, 'leftMenu')">
+            <div class="menu-lines-icon">
+              <span class="line-long"></span>
+              <span class="line-short"></span>
+            </div>
+          </button>
+          <div class="pop-menu" id="leftMenu">
+            <button class="pop-item" data-tab="vault" onclick="closeMenus(); navigateTo('vault');">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+              <span data-i18n="navHome">Accueil</span>
+            </button>
+            <button class="pop-item" data-tab="accountMenu" onclick="closeMenus(); openAccountMenu();">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-linecap="round"></circle>
+                <circle cx="12" cy="12" r="9" stroke="currentColor"></circle>
+                <path d="M18 18.7059C17.6461 17.6427 16.8662 16.7033 15.7814 16.0332C14.6966 15.3632 13.3674 15 12 15C10.6326 15 9.30341 15.3632 8.21858 16.0332C7.13375 16.7033 6.35391 17.6427 6 18.7059" stroke="currentColor" stroke-linecap="round"></path>
+              </svg>
+              <span data-i18n="navSettings">Compte</span>
+            </button>
+            <button class="pop-item" data-tab="language" onclick="closeMenus(); navigateTo('language');">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9" stroke="currentColor"/>
+                <path d="M3 12h18" stroke="currentColor" stroke-linecap="round"/>
+                <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18" stroke="currentColor"/>
+              </svg>
+              <span data-i18n="navLanguage">Langue</span>
+            </button>
+            <button class="pop-item" data-tab="trash" onclick="closeMenus(); navigateTo('trash');">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+              <span data-i18n="navTrash">Corbeille</span>
+            </button>
+            <button class="pop-item" data-tab="about" onclick="closeMenus(); navigateTo('about');">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span data-i18n="navAbout">À propos</span>
+            </button>
+            <button class="pop-item danger" onclick="closeMenus(); lockApp();">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-i18n="lockBtn">Verrouiller</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-action" id="cameraScanBtn" aria-label="Scan document to PDF" title="Scanner PDF" onclick="openScannerModal()">
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+              <circle cx="12" cy="13" r="3.5"/>
+            </svg>
+          </button>
+
+          <button class="icon-action" aria-label="Add document" title="Upload" onclick="openAddModal()">
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+              <path d="M12 10v6M9 13h6"/>
+            </svg>
+          </button>
+
+          <button class="icon-action" id="themeToggleBtn" aria-label="Toggle theme" title="Light / Dark mode" onclick="toggleThemeAnimated()">
+            <svg class="ico" id="themeIconSvg" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+
+          <div class="avatar-static" id="topAvatarStatic" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="page-heading" id="pageHeading" data-i18n="navLibrary">Bibliothèque</div>
+
+      <div class="search-box" id="searchWrap">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="searchInput" class="input" enterkeyhint="search" oninput="renderVault()" />
+      </div>
+
+      <div id="tabVault" style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+        <div class="folder-strip" id="folderStrip"></div>
+
+        <div class="section-block" id="pinnedSection" style="display:none;">
+          <div class="section-head">
+            <span data-i18n="pinnedTitle">Épinglés</span>
+            <span class="section-count tabular" id="pinnedCount">0</span>
+          </div>
+          <div class="cards-grid" id="pinnedGrid"></div>
+        </div>
+
+        <div class="section-block" id="todaySection" style="display:none;">
+          <div class="section-head">
+            <span data-i18n="todayTitle">Aujourd’hui</span>
+            <span class="section-count tabular" id="todayCount">0</span>
+          </div>
+          <div class="cards-grid" id="todayGrid"></div>
+        </div>
+
+        <div class="section-block" id="archiveSection" style="display:none;">
+          <div class="section-head">
+            <span data-i18n="archiveTitle">Archives</span>
+            <span class="section-count tabular" id="archiveCount">0</span>
+          </div>
+          <div class="cards-grid" id="archiveGrid"></div>
+        </div>
+
+        <div class="empty-card" id="emptyState" style="display:none;" onclick="openAddModal()">
+          <span class="app-logo-svg" style="width:44px;height:44px;" data-brand-logo></span>
+          <div style="font-size:14px;font-weight:600;" data-i18n="emptyTitle">Aucun document enregistré</div>
+          <div style="font-size:12.5px;color:var(--muted);" data-i18n="emptyCta">Ajouter un document</div>
+        </div>
+      </div>
+
+      <div id="tabCards" style="display:none;flex-direction:column;gap:12px;">
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+
+      <div id="tabTrash" style="display:none;max-width:680px;flex-direction:column;gap:12px;">
+        <div class="lang-setting-card" style="cursor:default;">
+          <div class="lang-setting-sub" data-i18n="trashPageDesc">Cette page est dédiée à la restauration de vos fichiers supprimés. Lors d’un appui long sur le fichier à supprimer ou à restaurer, si un fichier a été supprimé par erreur ou selon votre choix, vous pouvez le restaurer à son emplacement d’origine ou le supprimer définitivement.</div>
+        </div>
+
+        <div class="trash-frame-card" id="trashFrameCard">
+          <div class="trash-frame-head">
+            <div style="min-width:0;display:flex;align-items:center;gap:8px;">
+              <span class="trash-frame-title" id="trashFrameTitle" data-i18n="trashPageTitle">Liste des fichiers supprimés</span>
+            </div>
+            <div class="trash-frame-controls">
+              <button type="button" class="trash-select-pill" id="trashSelectAllPill" onclick="toggleSelectAllTrash()">Tout sélectionner</button>
+              <button type="button" class="trash-menu-btn" id="trashFrameMenuBtn" aria-label="Options" onclick="toggleTrashFrameMenu(event)">⋮</button>
+              <div class="trash-frame-menu" id="trashFrameMenu" role="menu">
+                <button type="button" class="trash-frame-menu-item" id="trashMenuRestoreBtn" role="menuitem" onclick="restoreSelectedTrash()">
+                  <span>Restaurer</span>
+                  <span class="tabular" id="trashMenuRestoreCount"></span>
+                </button>
+                <button type="button" class="trash-frame-menu-item danger" id="trashMenuDeleteBtn" role="menuitem" onclick="deleteSelectedTrash()">
+                  <span>Supprimer</span>
+                  <span class="tabular" id="trashMenuDeleteCount"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="trash-list" id="trashGrid"></div>
+        </div>
+      </div>
+
+      <div id="tabSettings" style="display:none;max-width:680px;flex-direction:column;gap:12px;">
+        <div class="panel-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <label class="avatar-thumb avatar-cam-wrap" for="settingsAvatarInput" style="position:relative;cursor:pointer;" title="Photo">
+              <span id="settingsAvatarPreview" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></span>
+              <span class="cam-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </span>
+            </label>
+            <input id="settingsAvatarInput" type="file" accept="image/*" style="display:none;" onchange="stageAccountAvatar(this)" />
+            <div>
+              <div style="font-size:15px;font-weight:600;" id="profileFullName"></div>
+              <div style="font-size:12px;color:var(--muted);" id="profileHandle"></div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label data-i18n="lblFirst">Prénom</label>
+              <input id="editFirstName" class="input" enterkeyhint="next" />
+            </div>
+            <div class="field">
+              <label data-i18n="lblLast">Nom</label>
+              <input id="editLastName" class="input" enterkeyhint="next" />
+            </div>
+            <div class="field">
+              <label data-i18n="lblBirthDate">Naissance</label>
+              <input id="editBirthDate" type="date" class="input tabular" enterkeyhint="next" />
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div style="font-size:13px;font-weight:600;" data-i18n="changePassTitle">Changer le mot de passe</div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label data-i18n="currentPassLbl">Mot de passe actuel</label>
+              <input id="currPassInput" type="password" class="input" enterkeyhint="next" oninput="verifyCurrentPassGate()" />
+            </div>
+            <div class="field">
+              <label data-i18n="newPassLbl">Nouveau mot de passe</label>
+              <div class="pass-wrap">
+                <input id="newPassInput" type="password" class="input" enterkeyhint="next" disabled />
+                <button type="button" class="pass-eye-btn" aria-label="Toggle new password" onclick="toggleRegPass('newPassInput', this)">
+                  <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label data-i18n="confirmNewPassLbl">Confirmer</label>
+              <div class="pass-wrap">
+                <input id="confirmNewPassInput" type="password" class="input" enterkeyhint="done" disabled />
+                <button type="button" class="pass-eye-btn" aria-label="Toggle confirm password" onclick="toggleRegPass('confirmNewPassInput', this)">
+                  <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label data-i18n="secQuestionLbl">Question de sécurité</label>
+              <select id="editSecQuestion" class="select" disabled>
+                <option value="q1"></option>
+                <option value="q2"></option>
+                <option value="q3"></option>
+                <option value="q4"></option>
+                <option value="q5"></option>
+                <option value="q6"></option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="secAnswerLbl">Réponse secrète</label>
+              <input id="editSecAnswer" class="input" enterkeyhint="next" placeholder="••••••" disabled />
+            </div>
+          </div>
+
+          <div class="err-msg" id="settingsErr"></div>
+          <div class="ok-msg" id="settingsOk"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn action-btn" onclick="cancelSettingsEdit()" data-i18n="cancelBtn">Annuler</button>
+            <button type="button" class="btn btn-primary action-btn" onclick="saveSettingsUnified()" data-i18n="saveBtn">Enregistrer</button>
+          </div>
+
+
+        </div>
+      </div>
+
+      <div id="tabAccountMenu" style="display:none;max-width:680px;flex-direction:column;gap:12px;">
+        <div class="lang-setting-card" onclick="openSettingsTab()">
+          <div class="lang-setting-row">
+            <span class="lang-setting-title" data-i18n="editAccountTitle">Modifier le compte</span>
+            <span class="lang-setting-value">
+              <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </div>
+          <div class="lang-setting-sub" data-i18n="editAccountSub">Mettre à jour vos informations, mot de passe et sécurité</div>
+        </div>
+
+        <div class="lang-setting-card" onclick="openDeleteAccountTab()">
+          <div class="lang-setting-row">
+            <span class="lang-setting-title" style="color:var(--danger);" data-i18n="deleteAccountTitle">Supprimer le compte</span>
+            <span class="lang-setting-value">
+              <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </div>
+          <div class="lang-setting-sub" data-i18n="deleteAccountDesc">Fermez votre compte et effacez vos données enregistrées sur cet appareil.</div>
+        </div>
+      </div>
+
+      <div id="tabDeleteAccount" style="display:none;max-width:680px;flex-direction:column;gap:12px;">
+        <div class="lang-setting-card" style="cursor:default;gap:14px;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span class="lang-setting-title" style="color:var(--danger);" data-i18n="deletePageTitle">Suppression définitive du compte</span>
+            <div class="lang-setting-sub" style="line-height:1.6;" data-i18n="deletePageIntro">Cette opération efface immédiatement votre coffre-fort local (IndexedDB) et toutes les clés de chiffrement associées. Aucune copie n’est conservée sur un serveur externe.</div>
+          </div>
+
+          <hr class="divider" />
+
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted);line-height:1.55;">
+            <div style="color:var(--text);font-weight:600;font-size:13px;" data-i18n="deleteImpactTitle">Ce qui sera supprimé :</div>
+            <div>• <span data-i18n="deleteImpact1">Votre profil local, mot de passe et question de sécurité</span></div>
+            <div>• <span data-i18n="deleteImpact2">Tous les documents, fichiers joints et images enregistrés dans Folio</span></div>
+            <div>• <span data-i18n="deleteImpact3">Les clés de chiffrement AES-GCM stockées sur cet appareil</span></div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="field" style="gap:6px;">
+            <label for="deleteConfirmInput" data-i18n="deleteTypePrompt">Saisissez Supprimer pour confirmer</label>
+            <input id="deleteConfirmInput" class="input" autocomplete="off" spellcheck="false" placeholder="Supprimer" oninput="checkDeleteConfirmInput()" />
+          </div>
+
+          <div class="action-row" style="margin-top:4px;">
+            <button type="button" class="btn action-btn" onclick="openAccountMenu()" data-i18n="cancelBtn">Annuler</button>
+            <button type="button" class="btn btn-danger action-btn" id="deleteAccountPageBtn" disabled onclick="openDeleteAccountModal()" data-i18n="deleteAccountBtn">Supprimer le compte</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabLanguage" style="display:none;max-width:680px;flex-direction:column;gap:12px;">
+        <div class="lang-setting-card" onclick="toggleLangOptions(event)">
+          <div class="lang-setting-row">
+            <span class="lang-setting-title" data-i18n="appLangTitle">Langue de l’application</span>
+            <span class="lang-setting-value">
+              <span id="currentLangDisplay">Français</span>
+              <svg class="ico" id="langChevron" style="width:16px;height:16px;transition:transform 0.2s var(--ease);" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </div>
+          <div class="lang-setting-sub" data-i18n="appLangSub">Sélectionnez la langue par défaut de l’application</div>
+          <div class="lang-options-list" id="langOptionsList" onclick="event.stopPropagation()">
+            <button class="lang-option-item" id="langOptFr" onclick="selectAppLang('fr')">
+              <span>Français</span>
+              <span class="lang-dot" id="langDotFr" aria-hidden="true"></span>
+            </button>
+            <button class="lang-option-item" id="langOptEn" onclick="selectAppLang('en')">
+              <span>English</span>
+              <span class="lang-dot" id="langDotEn" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabAbout" style="display:none;max-width:680px;flex-direction:column;gap:12px;">
+        <div class="panel-card" style="font-size:13px;line-height:1.72;">
+          <div>
+            <div style="font-weight:600;font-size:14.5px;margin-bottom:4px;" data-i18n="aboutTitle">À propos de Folio</div>
+            <p style="color:var(--muted);" id="aboutDescText"></p>
+          </div>
+          <div>
+            <div style="font-weight:600;font-size:14.5px;margin-bottom:4px;" data-i18n="howTitle">Comment ça fonctionne</div>
+            <p style="color:var(--muted);" id="howDescText"></p>
+          </div>
+          <div style="border-top:1px solid var(--border-subtle);padding-top:12px;color:var(--text);">
+            <p id="aboutDevText"></p>
+          </div>
+          <div class="about-footer-logo">
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0;">
+              <span style="font-size:12px;color:var(--muted);font-weight:500;">Folio</span>
+              <span class="tabular" style="font-size:11px;color:var(--muted);opacity:0.75;">Version. 1.1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" id="bottomStorageNav" aria-label="App storage usage">
+      <div class="bottom-storage-card">
+        <div class="storage-top">
+          <span class="storage-title">
+            <svg class="ico" style="width:15px;height:15px;color:var(--accent);" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+            <span data-i18n="storageUsedLbl">stockage utilisé</span>
+          </span>
+          <span class="storage-val tabular" id="botStorageUsed">0 B</span>
+        </div>
+        <div class="storage-bar-track">
+          <div class="storage-bar-fill" id="botStorageBar"></div>
+        </div>
+        <div class="storage-meta tabular">
+          <span id="botStorageFree">—</span>
+          <span id="botStorageDocs">0 fichiers</span>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Security Recovery Modal -->
+  <div class="modal-backdrop" id="secModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="secModalTitle">Récupération</span>
+        <button class="btn btn-ghost" onclick="closeModal('secModal')">✕</button>
+      </div>
+      <div class="field">
+        <label id="secQuestionLabel"></label>
+        <input id="secAnswerInput" class="input" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();verifySecurityAnswer();}" />
+      </div>
+      <div id="secResetFields" style="display:none;flex-direction:column;gap:8px;">
+        <div class="field"><label data-i18n="newPassLbl">Nouveau mot de passe</label><input id="secNewPass" type="password" class="input" enterkeyhint="next" /></div>
+        <div class="field"><label data-i18n="confirmNewPassLbl">Confirmer</label><input id="secConfirmPass" type="password" class="input" enterkeyhint="done" /></div>
+        <button type="button" class="btn btn-primary action-btn" style="width:100%;" onclick="resetPasswordFromSecurity()" data-i18n="saveBtn">Enregistrer</button>
+      </div>
+      <button class="btn btn-primary" id="secVerifyBtn" onclick="verifySecurityAnswer()">Vérifier</button>
+      <div class="err-msg" id="secErr"></div>
+      <div class="ok-msg" id="secOk"></div>
+    </div>
+  </div>
+
+  <!-- Add Document Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span data-i18n="addDoc">Ajouter un document</span>
+        <button class="btn btn-ghost" onclick="closeModal('addModal')">✕</button>
+      </div>
+
+      <div class="field">
+        <label data-i18n="docNameLbl">Document / Type</label>
+        <input id="docTitle" class="input" autocomplete="off" enterkeyhint="next" />
+      </div>
+
+
+
+
+      <div class="field">
+        <label data-i18n="docFilesLabel">Fichier (PDF, Word, Excel, PowerPoint, Text, JPEG)</label>
+        <label class="file-upload-btn" for="docImage">
+          <span id="docFileBtnLabel" data-i18n="chooseFileBtn">Choisir un fichier</span>
+          <span class="file-upload-name" id="docFileNameDisplay">—</span>
+        </label>
+        <input id="docImage" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.webp,image/jpeg" style="display:none;" onchange="validateSelectedFile(this)" />
+        <div class="image-preview-strip" id="docImagesPreview"></div>
+      </div>
+
+      <div class="err-msg" id="addFileErr"></div>
+
+      <div class="action-row" style="margin-top:4px;">
+        <button type="button" class="btn action-btn" onclick="closeModal('addModal')" data-i18n="cancelBtn">Annuler</button>
+        <button type="button" class="btn btn-primary action-btn" onclick="saveDoc()" data-i18n="saveBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Scanner Modal (Camera -> Perspective Crop -> PDF) -->
+  <div class="modal-backdrop" id="scannerModal">
+    <div class="modal scanner-modal">
+      <div class="modal-head">
+        <span style="display:inline-flex;align-items:center;"><span data-i18n="scannerTitle">Scanner un document (PDF)</span><span class="scanner-badge-a4">A4 • 300 DPI</span></span>
+        <button class="btn btn-ghost" onclick="closeScannerModal()">✕</button>
+      </div>
+
+      <div id="scannerStepCamera" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="scanner-viewport">
+          <video id="scannerVideo" autoplay playsinline muted></video>
+          <div class="scanner-guide-overlay" id="scannerGuide"></div>
+          <div class="scanner-empty-msg" id="scannerFallbackMsg" style="display:none;">
+            <span data-i18n="scannerNoCam">Caméra indisponible ou permission refusée.</span>
+            <label class="btn btn-primary" for="scannerFileFallback" data-i18n="scannerPickPhoto">Choisir une photo</label>
+            <input id="scannerFileFallback" type="file" accept="image/*" capture="environment" style="display:none;" onchange="loadScannerFallbackImage(this)" />
+          </div>
+        </div>
+        <div class="scanner-controls-bar">
+          <label class="btn" for="scannerFileFallback" style="font-size:12px;" data-i18n="scannerImportBtn">Importer</label>
+          <button type="button" class="scanner-shutter-btn" id="scannerShutterBtn" aria-label="Capture" onclick="captureScannerFrame()"></button>
+          <button type="button" class="btn" style="font-size:12px;" onclick="switchScannerCamera()" data-i18n="scannerFlipBtn">Caméra</button>
+        </div>
+      </div>
+
+      <div id="scannerStepCrop" style="display:none;flex-direction:column;gap:10px;">
+        <div class="scanner-viewport">
+          <canvas id="scannerCropCanvas"></canvas>
+        </div>
+        <div class="scanner-hint" data-i18n="scannerCropHint">Déplacez les 4 coins pour ajuster les bords du document.</div>
+        <div class="action-row">
+          <button type="button" class="btn action-btn" onclick="retakeScannerPhoto()" data-i18n="scannerRetake">Reprendre</button>
+          <button type="button" class="btn btn-primary action-btn" onclick="applyPerspectiveAndEnhance()" data-i18n="scannerApplyCrop">Recadrer &amp; Améliorer</button>
+        </div>
+      </div>
+
+      <div id="scannerStepReview" style="display:none;flex-direction:column;gap:10px;">
+        <div class="scanner-viewport">
+          <canvas id="scannerPreviewCanvas"></canvas>
+        </div>
+        <div class="scanner-filter-strip">
+          <button type="button" class="scanner-chip active" data-filter="scanner_hd" onclick="setScannerFilter('scanner_hd', this)" data-i18n="scannerFilterDoc">Document Scan HD</button>
+          <button type="button" class="scanner-chip" data-filter="color_clean" onclick="setScannerFilter('color_clean', this)" data-i18n="scannerFilterColor">Couleur Améliorée</button>
+        </div>
+        <div class="scanner-slider-group">
+          <div class="scanner-slider-label">
+            <span data-i18n="scannerStrengthLbl">Suppression des ombres &amp; netteté</span>
+            <span id="scannerStrengthVal" class="tabular">75%</span>
+          </div>
+          <input id="scannerEnhanceStrength" type="range" min="20" max="100" value="75" oninput="onScannerStrengthInput(this.value)" />
+        </div>
+        <div class="field">
+          <label data-i18n="scannerPdfNameLbl">Nom du fichier PDF</label>
+          <input id="scannerPdfName" class="input" autocomplete="off" />
+        </div>
+        <div class="err-msg" id="scannerErr"></div>
+        <div class="action-row">
+          <button type="button" class="btn action-btn" onclick="retakeScannerPhoto()" data-i18n="scannerRetake">Reprendre</button>
+          <button type="button" class="btn btn-primary action-btn" id="scannerSavePdfBtn" onclick="saveScannedPdf()" data-i18n="scannerSavePdf">Enregistrer PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Document Modal -->
+  <div class="modal-backdrop" id="viewModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="viewTitle"></span>
+        <button class="btn btn-ghost" onclick="closeModal('viewModal')">✕</button>
+      </div>
+      <div class="doc-stage" id="docStage"></div>
+      <div class="action-row">
+        <button type="button" class="btn btn-danger action-btn" onclick="deleteCurrentDoc()" data-i18n="deleteBtn">Supprimer</button>
+        <div class="action-group">
+          <button type="button" class="btn action-btn" onclick="downloadCurrentDoc()" data-i18n="downloadBtn">Télécharger</button>
+          <button type="button" class="btn btn-primary action-btn" onclick="shareCurrentDoc()" data-i18n="shareBtn">Partager</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div class="farewell-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true">
+    <div class="farewell-card">
+      <div class="farewell-pulse" aria-hidden="true">
+        <svg class="ico" style="width:28px;height:28px;stroke-width:1.8;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div class="farewell-title" id="deleteConfirmTitle">Confirmer la suppression ?</div>
+      <p class="farewell-msg" id="deleteConfirmMessage">Tous vos documents et paramètres Folio seront effacés définitivement et ne pourront pas être récupérés.</p>
+      <div style="display:flex;gap:10px;width:100%;margin-top:4px;">
+        <button type="button" class="btn" style="flex:1;" id="deleteConfirmCancelBtn" onclick="closeDeleteConfirmModal()">Annuler</button>
+        <button type="button" class="btn btn-danger" style="flex:1;" id="deleteConfirmProceedBtn" onclick="proceedToFarewell()">Supprimer définitivement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Farewell / Account Deletion Modal -->
+  <div class="farewell-backdrop" id="farewellModal" role="dialog" aria-modal="true">
+    <div class="farewell-card">
+      <div class="farewell-pulse" aria-hidden="true">
+        <svg class="ico" style="width:28px;height:28px;stroke-width:1.8;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <div class="farewell-title" id="farewellTitle">Compte supprimé</div>
+      <p class="farewell-msg" id="farewellMessage">Je suis profondément attristé par votre départ de Folio. Si un jour vous souhaitez revenir, je serai ravi de vous accueillir à nouveau.</p>
+      <button class="btn btn-primary" style="width:100%;margin-top:4px;" id="farewellOkBtn" onclick="finalizeAccountDeletion()">Continuer</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
