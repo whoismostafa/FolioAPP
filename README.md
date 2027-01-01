@@ -1,12 +1,4 @@
-
-
-
-<div style="display: flex; justify-content: center; width: 100%;">
-  <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/846813342889bf872994c17f8bc7fd2ec7f35050/Assets/Logo.svg" width="100" alt="Logo">
-</div>
-
-
-
+ 
 # Folio — Local Encrypted Document Vault
 
 **Folio** is a privacy-first, offline-capable document vault designed to scan, import, organize, and protect personal and administrative documents directly on the user's device. No cloud servers, no external telemetry, and no third-party data storage.
@@ -89,4 +81,10 @@ Folio/
 ## License
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 ## App trial
+<div style="display: flex; justify-content: center; align-items: center; gap: 15px; width: 100%; flex-wrap: wrap;">
+  <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/refs/heads/main/Assets/982426602_122139158055397962_8514714937331248810_n.jpg" style="width: 100px; height: 100px; object-fit: contain;" alt="Image 1">
+  <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/refs/heads/main/Assets/981863429_122139158187397962_1232793651099114508_n.jpg" style="width: 100px; height: 100px; object-fit: contain;" alt="Image 2">
+  <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/refs/heads/main/Assets/983192444_122139158103397962_4729622965587193026_n.jpg" style="width: 100px; height: 100px; object-fit: contain;" alt="Image 3">
+  <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/refs/heads/main/Assets/984200378_122139158145397962_9024568390611259699_n.jpg" style="width: 100px; height: 100px; object-fit: contain;" alt="Image 4">
+</div>
 APK Link Installer: <a href="https://github.com/whoismostafa/FolioAPP/raw/refs/heads/main/Folio%20V1.1.apk">Folio V1.1</a>
