@@ -82,7 +82,7 @@ Folio/
 ---
 
 ## License
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** / see the [LICENSE](LICENSE) file for details.
 ## App trial
 <div style="display: flex; justify-content: center; align-items: center; gap: 15px; width: 100%; flex-wrap: wrap;">
   <img src="https://raw.githubusercontent.com/whoismostafa/FolioAPP/refs/heads/main/Assets/982426602_122139158055397962_8514714937331248810_n.jpg" style="width: 100px; height: 100px; object-fit: contain;" alt="Image 1">
